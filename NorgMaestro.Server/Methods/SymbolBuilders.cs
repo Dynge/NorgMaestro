@@ -13,7 +13,11 @@ internal static class SymbolBuilders
         };
     }
 
-    public static CallHierarchyItem FileCallHierarchyItem(string uri, string name, TextRange? range = null)
+    public static CallHierarchyItem FileCallHierarchyItem(
+        string uri,
+        string name,
+        TextRange? range = null
+    )
     {
         TextRange itemRange = range ?? ZeroRange();
         return new()
@@ -32,11 +36,7 @@ internal static class SymbolBuilders
         {
             Kind = SymbolKind.File,
             Name = name,
-            Location = new()
-            {
-                Uri = uri,
-                Range = ZeroRange(),
-            },
+            Location = new() { Uri = uri, Range = ZeroRange() },
         };
     }
 }

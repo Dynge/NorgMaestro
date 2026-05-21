@@ -11,10 +11,15 @@ public sealed class InitializeHandlerTests
     [Fact]
     public async Task ShouldUseRootPathWhenRootUriAndWorkspaceFoldersMissing()
     {
-        string tempDir = Directory.CreateTempSubdirectory("norgmaestro-initialize-rootpath").FullName;
+        string tempDir = Directory
+            .CreateTempSubdirectory("norgmaestro-initialize-rootpath")
+            .FullName;
         try
         {
-            File.WriteAllText(Path.Combine(tempDir, "index.norg"), "@document.meta\ntitle: RootPath\n@end\n");
+            File.WriteAllText(
+                Path.Combine(tempDir, "index.norg"),
+                "@document.meta\ntitle: RootPath\n@end\n"
+            );
             LanguageServerState state = new();
             RpcMessage request = new()
             {
@@ -22,12 +27,8 @@ public sealed class InitializeHandlerTests
                 Id = 1,
                 Method = HandlerFactory.MethodType.Initialize,
                 Params = JsonSerializer.SerializeToElement(
-                    new
-                    {
-                        capabilities = new { },
-                        rootPath = tempDir,
-                    }
-                )
+                    new { capabilities = new { }, rootPath = tempDir }
+                ),
             };
 
             InitializeHandler handler = new(state, new BufferingWriter(), request);
@@ -36,7 +37,9 @@ public sealed class InitializeHandlerTests
             response.Should().NotBeNull();
             state.WorkspaceRoot.Should().NotBeNull();
             state.WorkspaceRoot!.LocalPath.Should().Be(Path.GetFullPath(tempDir));
-            state.Documents.Should().ContainKey(new Uri(Path.GetFullPath(Path.Combine(tempDir, "index.norg"))));
+            state
+                .Documents.Should()
+                .ContainKey(new Uri(Path.GetFullPath(Path.Combine(tempDir, "index.norg"))));
         }
         finally
         {
@@ -53,12 +56,7 @@ public sealed class InitializeHandlerTests
             JsonRpc = "2.0",
             Id = 2,
             Method = HandlerFactory.MethodType.Initialize,
-            Params = JsonSerializer.SerializeToElement(
-                new
-                {
-                    capabilities = new { },
-                }
-            )
+            Params = JsonSerializer.SerializeToElement(new { capabilities = new { } }),
         };
 
         InitializeHandler handler = new(state, new BufferingWriter(), request);
@@ -72,7 +70,9 @@ public sealed class InitializeHandlerTests
     [Fact]
     public void ShouldApplyInitializationOptionsForUnresolvedLinkSeverity()
     {
-        string tempDir = Directory.CreateTempSubdirectory("norgmaestro-initialize-severity").FullName;
+        string tempDir = Directory
+            .CreateTempSubdirectory("norgmaestro-initialize-severity")
+            .FullName;
         try
         {
             LanguageServerState state = new();
@@ -88,13 +88,10 @@ public sealed class InitializeHandlerTests
                         rootPath = tempDir,
                         initializationOptions = new
                         {
-                            diagnostics = new
-                            {
-                                unresolvedLinkSeverity = "error"
-                            }
-                        }
+                            diagnostics = new { unresolvedLinkSeverity = "error" },
+                        },
                     }
-                )
+                ),
             };
 
             InitializeHandler handler = new(state, new BufferingWriter(), request);

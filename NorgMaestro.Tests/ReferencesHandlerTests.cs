@@ -17,7 +17,10 @@ public sealed class ReferencesHandlerTests
             string targetPath = Path.Combine(tempDir, "202601060101.norg");
             string sourcePath = Path.Combine(tempDir, "202601060102.norg");
             File.WriteAllText(targetPath, "@document.meta\ntitle: Main Note\n@end\n");
-            File.WriteAllText(sourcePath, "@document.meta\ntitle: Ref Note\n@end\n\nSee {:202601060101:}[Main Note]");
+            File.WriteAllText(
+                sourcePath,
+                "@document.meta\ntitle: Ref Note\n@end\n\nSee {:202601060101:}[Main Note]"
+            );
 
             Uri targetUri = new(Path.GetFullPath(targetPath));
             Uri sourceUri = new(Path.GetFullPath(sourcePath));
@@ -36,14 +39,15 @@ public sealed class ReferencesHandlerTests
                     {
                         textDocument = new { uri = targetUri.AbsoluteUri },
                         position = new { line = 1, character = 9 },
-                        context = new { includeDeclaration = true }
+                        context = new { includeDeclaration = true },
                     }
-                )
+                ),
             };
 
             ReferencesHandler handler = new(state, request);
             Response? response = await handler.HandleRequest();
-            JsonElement result = response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
+            JsonElement result =
+                response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
             Location[]? locations = result.Deserialize<Location[]>();
 
             locations.Should().NotBeNull();
@@ -81,14 +85,15 @@ public sealed class ReferencesHandlerTests
                     {
                         textDocument = new { uri = sourceUri.AbsoluteUri },
                         position = new { line = 0, character = 2 },
-                        context = new { includeDeclaration = false }
+                        context = new { includeDeclaration = false },
                     }
-                )
+                ),
             };
 
             ReferencesHandler handler = new(state, request);
             Response? response = await handler.HandleRequest();
-            JsonElement result = response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
+            JsonElement result =
+                response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
             Location[]? locations = result.Deserialize<Location[]>();
 
             locations.Should().NotBeNull();
@@ -109,7 +114,10 @@ public sealed class ReferencesHandlerTests
             string targetPath = Path.Combine(tempDir, "202601060104.norg");
             string sourcePath = Path.Combine(tempDir, "202601060105.norg");
             File.WriteAllText(targetPath, "@document.meta\ntitle: Main Note\n@end\n");
-            File.WriteAllText(sourcePath, "@document.meta\ntitle: Ref Note\n@end\n\nSee {:202601060104:}[Main Note]");
+            File.WriteAllText(
+                sourcePath,
+                "@document.meta\ntitle: Ref Note\n@end\n\nSee {:202601060104:}[Main Note]"
+            );
 
             Uri targetUri = new(Path.GetFullPath(targetPath));
             Uri sourceUri = new(Path.GetFullPath(sourcePath));
@@ -129,14 +137,15 @@ public sealed class ReferencesHandlerTests
                     {
                         textDocument = new { uri = sourceUri.AbsoluteUri },
                         position = new { line = 4, character = 8 },
-                        context = new { includeDeclaration = false }
+                        context = new { includeDeclaration = false },
                     }
-                )
+                ),
             };
 
             ReferencesHandler handler = new(state, request);
             Response? response = await handler.HandleRequest();
-            JsonElement result = response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
+            JsonElement result =
+                response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
             Location[]? locations = result.Deserialize<Location[]>();
 
             locations.Should().NotBeNull();

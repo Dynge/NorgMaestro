@@ -65,18 +65,21 @@ internal partial class NorgParser : INorgParser
             switch (line)
             {
                 case string when NorgMetaTitle().Matches(line).Count > 0:
-                    metadata = metadata with { Title = ParseScalarMetaField(line, lineNr, NorgMetaTitle()) };
+                    metadata = metadata with
+                    {
+                        Title = ParseScalarMetaField(line, lineNr, NorgMetaTitle()),
+                    };
                     break;
                 case string when NorgMetaDescription().Matches(line).Count > 0:
                     metadata = metadata with
                     {
-                        Description = ParseScalarMetaField(line, lineNr, NorgMetaDescription())
+                        Description = ParseScalarMetaField(line, lineNr, NorgMetaDescription()),
                     };
                     break;
                 case string when NorgMetaAuthors().Matches(line).Count > 0:
                     metadata = metadata with
                     {
-                        Authors = ParseScalarMetaField(line, lineNr, NorgMetaAuthors())
+                        Authors = ParseScalarMetaField(line, lineNr, NorgMetaAuthors()),
                     };
                     break;
 
@@ -88,19 +91,19 @@ internal partial class NorgParser : INorgParser
                 case string when NorgMetaCreated().Matches(line).Count > 0:
                     metadata = metadata with
                     {
-                        Created = ParseScalarMetaField(line, lineNr, NorgMetaCreated())
+                        Created = ParseScalarMetaField(line, lineNr, NorgMetaCreated()),
                     };
                     break;
                 case string when NorgMetaUpdated().Matches(line).Count > 0:
                     metadata = metadata with
                     {
-                        Updated = ParseScalarMetaField(line, lineNr, NorgMetaUpdated())
+                        Updated = ParseScalarMetaField(line, lineNr, NorgMetaUpdated()),
                     };
                     break;
                 case string when NorgMetaVersion().Matches(line).Count > 0:
                     metadata = metadata with
                     {
-                        Version = ParseScalarMetaField(line, lineNr, NorgMetaVersion())
+                        Version = ParseScalarMetaField(line, lineNr, NorgMetaVersion()),
                     };
                     break;
 
@@ -271,11 +274,7 @@ internal partial class NorgParser : INorgParser
                         Name = categoryLine,
                         Range = new()
                         {
-                            Start = new()
-                            {
-                                Line = lineNr,
-                                Character = categoryStart,
-                            },
+                            Start = new() { Line = lineNr, Character = categoryStart },
                             End = new() { Line = lineNr, Character = categoryEnd },
                         },
                     }

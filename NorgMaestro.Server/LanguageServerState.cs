@@ -106,7 +106,10 @@ public class LanguageServerState
             foreach (ReferenceLocation location in locations)
             {
                 Uri sourceUri = new(location.Location.Uri);
-                if (diagnosticsByDoc.TryGetValue(sourceUri, out List<Diagnostic>? diagnostics) is false)
+                if (
+                    diagnosticsByDoc.TryGetValue(sourceUri, out List<Diagnostic>? diagnostics)
+                    is false
+                )
                 {
                     diagnostics = [];
                     diagnosticsByDoc[sourceUri] = diagnostics;
@@ -146,7 +149,12 @@ public class LanguageServerState
         {
             if (_workspaceRoot is null)
             {
-                return ToNorgUri(Path.Join(Directory.GetParent(link.NorgFile.AbsolutePath)!.FullName, filePath[2..]));
+                return ToNorgUri(
+                    Path.Join(
+                        Directory.GetParent(link.NorgFile.AbsolutePath)!.FullName,
+                        filePath[2..]
+                    )
+                );
             }
             return ToNorgUri(Path.Join(_workspaceRoot.LocalPath, filePath[2..]));
         }
@@ -304,10 +312,13 @@ public class LanguageServerState
             ReferenceLocation refLocation = new()
             {
                 Line = line,
-                Location = new() { Uri = fileUri.AbsoluteUri, Range = link.AbsoluteRange }
+                Location = new() { Uri = fileUri.AbsoluteUri, Range = link.AbsoluteRange },
             };
 
-            references[resolvedUri] = references.TryGetValue(resolvedUri, out HashSet<ReferenceLocation>? value)
+            references[resolvedUri] = references.TryGetValue(
+                resolvedUri,
+                out HashSet<ReferenceLocation>? value
+            )
                 ? ([.. value, refLocation])
                 : ([refLocation]);
         }

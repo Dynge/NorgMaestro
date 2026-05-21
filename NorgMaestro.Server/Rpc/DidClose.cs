@@ -14,7 +14,7 @@ public record DidCloseNotification : RpcMessage
         {
             JsonRpc = message.JsonRpc,
             Method = message.Method,
-            Params = message.Params!.Value.Deserialize<DidCloseRequestParams>()!
+            Params = message.Params!.Value.Deserialize<DidCloseRequestParams>()!,
         };
     }
 }

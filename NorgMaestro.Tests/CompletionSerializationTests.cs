@@ -29,8 +29,8 @@ public sealed class CompletionSerializationTests
                 {
                     Start = new() { Line = 2, Character = 4 },
                     End = new() { Line = 2, Character = 10 },
-                }
-            }
+                },
+            },
         };
 
         JsonElement result = JsonSerializer.SerializeToElement(item, JsonOptions.Default);

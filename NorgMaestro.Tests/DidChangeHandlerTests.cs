@@ -31,10 +31,13 @@ public sealed class DidChangeHandlerTests
                         textDocument = new { uri = sourceUri.AbsoluteUri, version = 2 },
                         contentChanges = new[]
                         {
-                            new { text = "@document.meta\ntitle: New\n@end\n\nSee {:missing:}[Missing]" }
-                        }
+                            new
+                            {
+                                text = "@document.meta\ntitle: New\n@end\n\nSee {:missing:}[Missing]",
+                            },
+                        },
                     }
-                )
+                ),
             };
 
             DidChangeHandler handler = new(state, writer, request);
@@ -78,14 +81,14 @@ public sealed class DidChangeHandlerTests
                                 range = new
                                 {
                                     start = new { line = 1, character = 7 },
-                                    end = new { line = 1, character = 10 }
+                                    end = new { line = 1, character = 10 },
                                 },
                                 rangeLength = 3,
-                                text = "New"
-                            }
-                        }
+                                text = "New",
+                            },
+                        },
                     }
-                )
+                ),
             };
 
             DidChangeHandler handler = new(state, writer, request);
@@ -128,14 +131,14 @@ public sealed class DidChangeHandlerTests
                                 range = new
                                 {
                                     start = new { line = 1, character = 10 },
-                                    end = new { line = 1, character = 7 }
+                                    end = new { line = 1, character = 7 },
                                 },
                                 rangeLength = 3,
-                                text = "New"
-                            }
-                        }
+                                text = "New",
+                            },
+                        },
                     }
-                )
+                ),
             };
 
             DidChangeHandler handler = new(state, writer, request);

@@ -18,7 +18,7 @@ public record PrepareRenameRequest : RpcMessage
             JsonRpc = message.JsonRpc,
             Id = message.Id!.Value,
             Method = message.Method,
-            Params = message.Params!.Value.Deserialize<PrepareRenameRequestParams>()!
+            Params = message.Params!.Value.Deserialize<PrepareRenameRequestParams>()!,
         };
     }
 }

@@ -55,7 +55,10 @@ public sealed class HoverHandlerTests
 
             response.Should().NotBeNull();
             response!.Result.Should().NotBeNull();
-            string value = response.Result!.Value.GetProperty("contents").GetProperty("value").GetString()!;
+            string value = response
+                .Result!.Value.GetProperty("contents")
+                .GetProperty("value")
+                .GetString()!;
             value.Should().Contain("title: Target");
             value.Should().Contain("Body line");
         }

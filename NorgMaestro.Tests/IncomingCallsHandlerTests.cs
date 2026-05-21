@@ -44,16 +44,16 @@ public sealed class IncomingCallsHandlerTests
                             range = new
                             {
                                 start = new { line = 0, character = 0 },
-                                end = new { line = 0, character = 0 }
+                                end = new { line = 0, character = 0 },
                             },
                             selectionRange = new
                             {
                                 start = new { line = 0, character = 0 },
-                                end = new { line = 0, character = 0 }
-                            }
-                        }
+                                end = new { line = 0, character = 0 },
+                            },
+                        },
                     }
-                )
+                ),
             };
 
             IncomingCallsHandler handler = new(state, request);
@@ -61,7 +61,12 @@ public sealed class IncomingCallsHandlerTests
 
             JsonElement[] calls = response!.Result!.Value.Deserialize<JsonElement[]>()!;
             calls.Should().HaveCount(1);
-            calls[0].GetProperty("from").GetProperty("uri").GetString().Should().Be(sourceUri.AbsoluteUri);
+            calls[0]
+                .GetProperty("from")
+                .GetProperty("uri")
+                .GetString()
+                .Should()
+                .Be(sourceUri.AbsoluteUri);
             calls[0].GetProperty("fromRanges").GetArrayLength().Should().Be(2);
         }
         finally

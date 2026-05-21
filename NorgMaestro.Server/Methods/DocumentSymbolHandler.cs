@@ -15,7 +15,10 @@ public partial class DocumentSymbolHandler(LanguageServerState state, RpcMessage
     public Task<Response?> HandleRequest()
     {
         DocumentSymbolRequest symbolRequest = DocumentSymbolRequest.From(_request);
-        if (_state.Documents.TryGetValue(symbolRequest.Params.TextDocument.Uri, out Document? doc) is false)
+        if (
+            _state.Documents.TryGetValue(symbolRequest.Params.TextDocument.Uri, out Document? doc)
+            is false
+        )
         {
             return Task.FromResult<Response?>(
                 Response.OfSuccess(symbolRequest.Id, Array.Empty<DocumentSymbol>())
@@ -45,17 +48,16 @@ public partial class DocumentSymbolHandler(LanguageServerState state, RpcMessage
                 Start = new() { Line = (uint)i, Character = startCharacter },
                 End = new() { Line = (uint)i, Character = endCharacter },
             };
-            SymbolNode node =
-                new(
-                    new()
-                    {
-                        Name = title,
-                        Kind = SymbolKind.StringKind,
-                        Range = range,
-                        SelectionRange = range,
-                        Children = [],
-                    }
-                );
+            SymbolNode node = new(
+                new()
+                {
+                    Name = title,
+                    Kind = SymbolKind.StringKind,
+                    Range = range,
+                    SelectionRange = range,
+                    Children = [],
+                }
+            );
 
             while (stack.Count > 0 && stack.Peek().Depth >= depth)
             {

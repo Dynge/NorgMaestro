@@ -22,7 +22,8 @@ internal sealed class RenameLinkLabelToTitleActionProvider : ICodeActionProvider
             yield break;
         }
 
-        string title = targetDoc.Metadata.Title?.Name ?? Path.GetFileNameWithoutExtension(targetUri.LocalPath);
+        string title =
+            targetDoc.Metadata.Title?.Name ?? Path.GetFileNameWithoutExtension(targetUri.LocalPath);
         if (title == context.LinkAtCursor.LinkText)
         {
             yield break;
@@ -37,7 +38,9 @@ internal sealed class RenameLinkLabelToTitleActionProvider : ICodeActionProvider
                 Changes = new Dictionary<string, TextEdit[]>
                 {
                     [context.SourceUri.AbsoluteUri] =
-                    [new() { Range = context.LinkAtCursor.LinkTextRange, NewText = title }],
+                    [
+                        new() { Range = context.LinkAtCursor.LinkTextRange, NewText = title },
+                    ],
                 },
             },
         };

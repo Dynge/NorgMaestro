@@ -14,7 +14,7 @@ public record DidOpenNotification : RpcMessage
         {
             JsonRpc = message.JsonRpc,
             Method = message.Method,
-            Params = message.Params!.Value.Deserialize<DidOpenRequestParams>()!
+            Params = message.Params!.Value.Deserialize<DidOpenRequestParams>()!,
         };
     }
 }

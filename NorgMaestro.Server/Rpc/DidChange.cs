@@ -14,7 +14,7 @@ public record DidChangeNotification : RpcMessage
         {
             JsonRpc = message.JsonRpc,
             Method = message.Method,
-            Params = message.Params!.Value.Deserialize<DidChangeRequestParams>()!
+            Params = message.Params!.Value.Deserialize<DidChangeRequestParams>()!,
         };
     }
 }

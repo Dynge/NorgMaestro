@@ -40,7 +40,10 @@ public partial class WorkspaceSymbolHandler(LanguageServerState state, RpcMessag
             {
                 workspaceName += $": {doc.Metadata.Description.Name}";
             }
-            WorkspaceSymbol symbol = SymbolBuilders.FileWorkspaceSymbol(doc.Uri.AbsoluteUri, workspaceName);
+            WorkspaceSymbol symbol = SymbolBuilders.FileWorkspaceSymbol(
+                doc.Uri.AbsoluteUri,
+                workspaceName
+            );
 
             if (filter(symbol) is false)
             {

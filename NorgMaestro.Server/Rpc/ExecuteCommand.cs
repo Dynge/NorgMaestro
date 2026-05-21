@@ -18,7 +18,7 @@ public record ExecuteCommandRequest : RpcMessage
             JsonRpc = message.JsonRpc,
             Id = message.Id,
             Method = message.Method,
-            Params = message.Params!.Value.Deserialize<ExecuteCommandRequestParams>()!
+            Params = message.Params!.Value.Deserialize<ExecuteCommandRequestParams>()!,
         };
     }
 }

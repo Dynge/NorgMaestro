@@ -32,7 +32,7 @@ public sealed class DidCloseHandlerTests
                 Method = HandlerFactory.MethodType.DidClose,
                 Params = JsonSerializer.SerializeToElement(
                     new { textDocument = new { uri = sourceUri.AbsoluteUri } }
-                )
+                ),
             };
 
             DidCloseHandler handler = new(state, writer, request);

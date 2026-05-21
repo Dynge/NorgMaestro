@@ -18,7 +18,7 @@ public record DocumentSymbolRequest : RpcMessage
             JsonRpc = message.JsonRpc,
             Id = message.Id!.Value,
             Method = message.Method,
-            Params = message.Params!.Value.Deserialize<DocumentSymbolRequestParams>()!
+            Params = message.Params!.Value.Deserialize<DocumentSymbolRequestParams>()!,
         };
     }
 }

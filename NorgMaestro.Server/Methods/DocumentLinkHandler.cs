@@ -11,7 +11,10 @@ public class DocumentLinkHandler(LanguageServerState state, RpcMessage request) 
     public Task<Response?> HandleRequest()
     {
         DocumentLinkRequest linkRequest = DocumentLinkRequest.From(_request);
-        if (_state.Documents.TryGetValue(linkRequest.Params.TextDocument.Uri, out Document? doc) is false)
+        if (
+            _state.Documents.TryGetValue(linkRequest.Params.TextDocument.Uri, out Document? doc)
+            is false
+        )
         {
             return Task.FromResult<Response?>(
                 Response.OfSuccess(linkRequest.Id, Array.Empty<DocumentLink>())

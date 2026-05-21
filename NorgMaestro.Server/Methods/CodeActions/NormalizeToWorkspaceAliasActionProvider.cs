@@ -46,7 +46,10 @@ internal sealed class NormalizeToWorkspaceAliasActionProvider : ICodeActionProvi
                             new()
                             {
                                 Range = context.LinkAtCursor.AbsoluteRange,
-                                NewText = CodeActionHelpers.CanonicalLink($"${workspaceName}/{relative}", title),
+                                NewText = CodeActionHelpers.CanonicalLink(
+                                    $"${workspaceName}/{relative}",
+                                    title
+                                ),
                             },
                         ],
                     },

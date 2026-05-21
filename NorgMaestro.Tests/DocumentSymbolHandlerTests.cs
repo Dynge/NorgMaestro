@@ -29,20 +29,25 @@ public sealed class DocumentSymbolHandlerTests
                 Id = 7,
                 JsonRpc = "2.0",
                 Method = "textDocument/documentSymbol",
-                Params = JsonSerializer.SerializeToElement(new { textDocument = new { uri = sourceUri.AbsoluteUri } })
+                Params = JsonSerializer.SerializeToElement(
+                    new { textDocument = new { uri = sourceUri.AbsoluteUri } }
+                ),
             };
 
             DocumentSymbolHandler handler = new(state, request);
             Response? response = await handler.HandleRequest();
 
             response.Should().NotBeNull();
-            JsonElement result = response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
+            JsonElement result =
+                response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
             DocumentSymbol[]? symbols = result.Deserialize<DocumentSymbol[]>();
 
             symbols.Should().NotBeNull();
-            DocumentSymbol[] symbolList = symbols ?? throw new Xunit.Sdk.XunitException("Missing symbols payload");
+            DocumentSymbol[] symbolList =
+                symbols ?? throw new Xunit.Sdk.XunitException("Missing symbols payload");
             symbolList.Should().HaveCount(1);
-            DocumentSymbol root = symbolList[0] ?? throw new Xunit.Sdk.XunitException("Missing root symbol");
+            DocumentSymbol root =
+                symbolList[0] ?? throw new Xunit.Sdk.XunitException("Missing root symbol");
             root.Name.Should().Be("Root");
             root.Children.Should().NotBeNull();
             root.Children.Should().HaveCount(1);
@@ -61,7 +66,10 @@ public sealed class DocumentSymbolHandlerTests
         try
         {
             string sourcePath = Path.Combine(tempDir, "202601020102.norg");
-            File.WriteAllText(sourcePath, "@document.meta\ntitle: Symbols Note\n@end\n\nno headings here");
+            File.WriteAllText(
+                sourcePath,
+                "@document.meta\ntitle: Symbols Note\n@end\n\nno headings here"
+            );
 
             Uri sourceUri = new(Path.GetFullPath(sourcePath));
             LanguageServerState state = new();
@@ -72,13 +80,16 @@ public sealed class DocumentSymbolHandlerTests
                 Id = 8,
                 JsonRpc = "2.0",
                 Method = "textDocument/documentSymbol",
-                Params = JsonSerializer.SerializeToElement(new { textDocument = new { uri = sourceUri.AbsoluteUri } })
+                Params = JsonSerializer.SerializeToElement(
+                    new { textDocument = new { uri = sourceUri.AbsoluteUri } }
+                ),
             };
 
             DocumentSymbolHandler handler = new(state, request);
             Response? response = await handler.HandleRequest();
 
-            JsonElement result = response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
+            JsonElement result =
+                response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
             DocumentSymbol[]? symbols = result.Deserialize<DocumentSymbol[]>();
 
             symbols.Should().NotBeNull();
@@ -108,13 +119,16 @@ public sealed class DocumentSymbolHandlerTests
                 Id = 9,
                 JsonRpc = "2.0",
                 Method = "textDocument/documentSymbol",
-                Params = JsonSerializer.SerializeToElement(new { textDocument = new { uri = sourceUri.AbsoluteUri } })
+                Params = JsonSerializer.SerializeToElement(
+                    new { textDocument = new { uri = sourceUri.AbsoluteUri } }
+                ),
             };
 
             DocumentSymbolHandler handler = new(state, request);
             Response? response = await handler.HandleRequest();
 
-            JsonElement result = response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
+            JsonElement result =
+                response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
             DocumentSymbol[] symbols = result.Deserialize<DocumentSymbol[]>() ?? [];
 
             symbols.Should().HaveCount(2);

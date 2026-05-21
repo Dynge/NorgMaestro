@@ -12,7 +12,10 @@ public class IncomingCallsHandler(LanguageServerState state, RpcMessage request)
         IncomingCallsRequest completionRequest = IncomingCallsRequest.From(_request);
         Uri targetUri = new(completionRequest.Params.Item.Uri);
 
-        if (_state.References.TryGetValue(targetUri, out HashSet<ReferenceLocation>? references) is false)
+        if (
+            _state.References.TryGetValue(targetUri, out HashSet<ReferenceLocation>? references)
+            is false
+        )
         {
             return Task.FromResult<Response?>(
                 Response.OfSuccess(completionRequest.Id, new List<IncomingCallsResponseParams>())
@@ -35,7 +38,9 @@ public class IncomingCallsHandler(LanguageServerState state, RpcMessage request)
             .ToList();
     }
 
-    private IncomingCallsResponseParams CreateIncomingCall(IGrouping<string, ReferenceLocation> group)
+    private IncomingCallsResponseParams CreateIncomingCall(
+        IGrouping<string, ReferenceLocation> group
+    )
     {
         _state.Documents.TryGetValue(new Uri(group.Key), out Document? sourceDocument);
         TextRange displayRange = group.First().Location.Range;

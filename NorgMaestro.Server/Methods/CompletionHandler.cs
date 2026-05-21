@@ -20,7 +20,13 @@ public class CompletionHandler(LanguageServerState state, RpcMessage request) : 
 
     private bool IsInsideLinkTarget(CompletionRequestParams completionRequestParams)
     {
-        if (_state.Documents.TryGetValue(completionRequestParams.TextDocument.Uri, out Document? doc) is false)
+        if (
+            _state.Documents.TryGetValue(
+                completionRequestParams.TextDocument.Uri,
+                out Document? doc
+            )
+            is false
+        )
         {
             return completionRequestParams.CompletionContext?.TriggerCharacter == '{';
         }
@@ -114,7 +120,9 @@ public class CompletionHandler(LanguageServerState state, RpcMessage request) : 
         return completionItems;
     }
 
-    private static TextEdit SingleCharacterFallbackEdit(CompletionRequestParams completionRequestParams)
+    private static TextEdit SingleCharacterFallbackEdit(
+        CompletionRequestParams completionRequestParams
+    )
     {
         return new()
         {
@@ -137,7 +145,13 @@ public class CompletionHandler(LanguageServerState state, RpcMessage request) : 
 
     private TextEdit GetLinkEditRange(CompletionRequestParams completionRequestParams)
     {
-        if (_state.Documents.TryGetValue(completionRequestParams.TextDocument.Uri, out Document? doc) is false)
+        if (
+            _state.Documents.TryGetValue(
+                completionRequestParams.TextDocument.Uri,
+                out Document? doc
+            )
+            is false
+        )
         {
             return SingleCharacterFallbackEdit(completionRequestParams);
         }
@@ -171,7 +185,11 @@ public class CompletionHandler(LanguageServerState state, RpcMessage request) : 
         {
             Range = new()
             {
-                Start = new() { Line = completionRequestParams.Position.Line, Character = (uint)openBrace },
+                Start = new()
+                {
+                    Line = completionRequestParams.Position.Line,
+                    Character = (uint)openBrace,
+                },
                 End = new() { Line = completionRequestParams.Position.Line, Character = (uint)end },
             },
             NewText = string.Empty,

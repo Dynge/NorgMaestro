@@ -30,16 +30,17 @@ public sealed class PrepareRenameHandlerTests
                     new
                     {
                         textDocument = new { uri = sourceUri.AbsoluteUri },
-                        position = new { line = 4, character = 25 }
+                        position = new { line = 4, character = 25 },
                     }
-                )
+                ),
             };
 
             PrepareRenameHandler handler = new(new LanguageServerState(), request);
             Response? response = await handler.HandleRequest();
 
             response.Should().NotBeNull();
-            JsonElement result = response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
+            JsonElement result =
+                response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
             TextRange? range = result.Deserialize<TextRange>();
 
             range.Should().NotBeNull();
@@ -56,7 +57,9 @@ public sealed class PrepareRenameHandlerTests
     [Fact]
     public async Task ShouldReturnTitleRangeWhenPrepareRenameOnMetadataTitle()
     {
-        string tempDir = Directory.CreateTempSubdirectory("norgmaestro-prepare-rename-title").FullName;
+        string tempDir = Directory
+            .CreateTempSubdirectory("norgmaestro-prepare-rename-title")
+            .FullName;
         try
         {
             string sourcePath = Path.Combine(tempDir, "202601050102.norg");
@@ -75,15 +78,16 @@ public sealed class PrepareRenameHandlerTests
                     new
                     {
                         textDocument = new { uri = sourceUri.AbsoluteUri },
-                        position = new { line = 1, character = 9 }
+                        position = new { line = 1, character = 9 },
                     }
-                )
+                ),
             };
 
             PrepareRenameHandler handler = new(state, request);
             Response? response = await handler.HandleRequest();
 
-            JsonElement result = response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
+            JsonElement result =
+                response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
             TextRange? range = result.Deserialize<TextRange>();
             range.Should().NotBeNull();
             range!.Start.Line.Should().Be(1);
@@ -98,7 +102,9 @@ public sealed class PrepareRenameHandlerTests
     [Fact]
     public async Task ShouldReturnFileRangeWhenCursorInsideLinkTarget()
     {
-        string tempDir = Directory.CreateTempSubdirectory("norgmaestro-prepare-rename-file-range").FullName;
+        string tempDir = Directory
+            .CreateTempSubdirectory("norgmaestro-prepare-rename-file-range")
+            .FullName;
         try
         {
             string sourcePath = Path.Combine(tempDir, "202601050103.norg");
@@ -117,15 +123,16 @@ public sealed class PrepareRenameHandlerTests
                     new
                     {
                         textDocument = new { uri = sourceUri.AbsoluteUri },
-                        position = new { line = 0, character = 7 }
+                        position = new { line = 0, character = 7 },
                     }
-                )
+                ),
             };
 
             PrepareRenameHandler handler = new(state, request);
             Response? response = await handler.HandleRequest();
 
-            JsonElement result = response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
+            JsonElement result =
+                response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
             TextRange? range = result.Deserialize<TextRange>();
             range.Should().NotBeNull();
             range!.Start.Line.Should().Be(0);

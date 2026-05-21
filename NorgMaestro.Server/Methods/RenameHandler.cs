@@ -23,7 +23,8 @@ public class RenameHandler(LanguageServerState state, RpcMessage request) : IMes
                 renameRequest.Params.Position,
                 line,
                 out Uri targetUri
-            ) is false
+            )
+            is false
         )
         {
             return Task.FromResult<Response?>(Response.OfSuccess(renameRequest.Id));

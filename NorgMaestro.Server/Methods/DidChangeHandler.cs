@@ -19,7 +19,9 @@ public class DidChangeHandler(LanguageServerState state, IRpcWriter writer, RpcM
         }
 
         string contentText = string.Join('\n', document.Content);
-        foreach (TextDocumentContentChangeEvent change in didChangeNotification.Params.ContentChanges)
+        foreach (
+            TextDocumentContentChangeEvent change in didChangeNotification.Params.ContentChanges
+        )
         {
             contentText = ApplyChange(contentText, change);
         }
@@ -67,5 +69,4 @@ public class DidChangeHandler(LanguageServerState state, IRpcWriter writer, RpcM
     {
         return text.Replace("\r", string.Empty).Split('\n');
     }
-
 }

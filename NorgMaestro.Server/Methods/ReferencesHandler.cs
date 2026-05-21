@@ -23,7 +23,8 @@ public class ReferencesHandler(LanguageServerState state, RpcMessage request) : 
                 referenceRequest.Params.Position,
                 line,
                 out Uri targetUri
-            ) is false
+            )
+            is false
         )
         {
             return Task.FromResult<Response?>(
@@ -55,5 +56,4 @@ public class ReferencesHandler(LanguageServerState state, RpcMessage request) : 
             Response.OfSuccess(referenceRequest.Id, references.ToArray())
         );
     }
-
 }

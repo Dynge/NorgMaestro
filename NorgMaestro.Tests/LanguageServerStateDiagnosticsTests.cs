@@ -65,7 +65,9 @@ public sealed class LanguageServerStateDiagnosticsTests
     [Fact]
     public void ShouldUseConfiguredUnresolvedLinkSeverity()
     {
-        string tempDir = Directory.CreateTempSubdirectory("norgmaestro-diagnostics-severity").FullName;
+        string tempDir = Directory
+            .CreateTempSubdirectory("norgmaestro-diagnostics-severity")
+            .FullName;
         try
         {
             string sourcePath = Path.Combine(tempDir, "202601030103.norg");
@@ -82,8 +84,8 @@ public sealed class LanguageServerStateDiagnosticsTests
                 {
                     Diagnostics = new DiagnosticsInitializationOptions
                     {
-                        UnresolvedLinkSeverity = "hint"
-                    }
+                        UnresolvedLinkSeverity = "hint",
+                    },
                 }
             );
             state.UpdateDocument(new Uri(Path.GetFullPath(sourcePath)));
@@ -101,7 +103,9 @@ public sealed class LanguageServerStateDiagnosticsTests
     [Fact]
     public void ShouldResetUnresolvedLinkSeverityOnReinitializeWithoutOptions()
     {
-        string tempDir = Directory.CreateTempSubdirectory("norgmaestro-diagnostics-reset-severity").FullName;
+        string tempDir = Directory
+            .CreateTempSubdirectory("norgmaestro-diagnostics-reset-severity")
+            .FullName;
         try
         {
             LanguageServerState state = new();
@@ -114,8 +118,8 @@ public sealed class LanguageServerStateDiagnosticsTests
                 {
                     Diagnostics = new DiagnosticsInitializationOptions
                     {
-                        UnresolvedLinkSeverity = "error"
-                    }
+                        UnresolvedLinkSeverity = "error",
+                    },
                 }
             );
             state.UnresolvedLinkSeverity.Should().Be(DiagnosticSeverity.Error);
@@ -132,7 +136,9 @@ public sealed class LanguageServerStateDiagnosticsTests
     [Fact]
     public void ShouldNormalizeConfiguredSeverityValue()
     {
-        string tempDir = Directory.CreateTempSubdirectory("norgmaestro-diagnostics-normalize-severity").FullName;
+        string tempDir = Directory
+            .CreateTempSubdirectory("norgmaestro-diagnostics-normalize-severity")
+            .FullName;
         try
         {
             LanguageServerState state = new();
@@ -143,8 +149,8 @@ public sealed class LanguageServerStateDiagnosticsTests
                 {
                     Diagnostics = new DiagnosticsInitializationOptions
                     {
-                        UnresolvedLinkSeverity = "  InFo  "
-                    }
+                        UnresolvedLinkSeverity = "  InFo  ",
+                    },
                 }
             );
 

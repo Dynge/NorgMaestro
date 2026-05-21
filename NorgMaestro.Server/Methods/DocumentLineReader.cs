@@ -18,14 +18,7 @@ internal sealed class DocumentLineReader(LanguageServerState state)
         }
 
         return FileUtil
-            .ReadRange(
-                sourceUri,
-                new()
-                {
-                    Start = position,
-                    End = position,
-                }
-            )
+            .ReadRange(sourceUri, new() { Start = position, End = position })
             .FirstOrDefault("");
     }
 }

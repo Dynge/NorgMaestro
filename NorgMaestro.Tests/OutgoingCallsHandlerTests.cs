@@ -16,7 +16,10 @@ public sealed class OutgoingCallsHandlerTests
         {
             string sourcePath = Path.Combine(tempDir, "202601070101.norg");
             string targetPath = Path.Combine(tempDir, "202601070102.norg");
-            File.WriteAllText(sourcePath, "@document.meta\ntitle: Source\n@end\n\nSee {:202601070102:}[Target]");
+            File.WriteAllText(
+                sourcePath,
+                "@document.meta\ntitle: Source\n@end\n\nSee {:202601070102:}[Target]"
+            );
             File.WriteAllText(targetPath, "@document.meta\ntitle: Target\n@end\n");
 
             Uri sourceUri = new(Path.GetFullPath(sourcePath));
@@ -41,22 +44,24 @@ public sealed class OutgoingCallsHandlerTests
                             range = new
                             {
                                 start = new { line = 0, character = 0 },
-                                end = new { line = 0, character = 0 }
+                                end = new { line = 0, character = 0 },
                             },
                             selectionRange = new
                             {
                                 start = new { line = 0, character = 0 },
-                                end = new { line = 0, character = 0 }
-                            }
-                        }
+                                end = new { line = 0, character = 0 },
+                            },
+                        },
                     }
-                )
+                ),
             };
 
             OutgoingCallsHandler handler = new(state, request);
             Response? response = await handler.HandleRequest();
-            JsonElement result = response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
-            OutgoingCallsResponseParams[]? outgoing = result.Deserialize<OutgoingCallsResponseParams[]>();
+            JsonElement result =
+                response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
+            OutgoingCallsResponseParams[]? outgoing =
+                result.Deserialize<OutgoingCallsResponseParams[]>();
 
             outgoing.Should().NotBeNull();
             OutgoingCallsResponseParams call = outgoing!.Should().ContainSingle().Subject;

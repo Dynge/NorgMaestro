@@ -23,7 +23,8 @@ public class DefinitionHandler(LanguageServerState state, RpcMessage request) : 
                 definitionRequest.Params.Position,
                 line,
                 out Uri targetUri
-            ) is false
+            )
+            is false
         )
         {
             return Task.FromResult<Response?>(
@@ -38,7 +39,8 @@ public class DefinitionHandler(LanguageServerState state, RpcMessage request) : 
             );
         }
 
-        TextRange targetRange = doc.Metadata.Title?.Range
+        TextRange targetRange =
+            doc.Metadata.Title?.Range
             ?? new()
             {
                 Start = new() { Line = 0, Character = 0 },
@@ -46,6 +48,8 @@ public class DefinitionHandler(LanguageServerState state, RpcMessage request) : 
             };
 
         Location location = new() { Uri = doc.Uri.AbsoluteUri, Range = targetRange };
-        return Task.FromResult<Response?>(Response.OfSuccess(definitionRequest.Id, new[] { location }));
+        return Task.FromResult<Response?>(
+            Response.OfSuccess(definitionRequest.Id, new[] { location })
+        );
     }
 }

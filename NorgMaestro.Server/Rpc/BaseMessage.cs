@@ -26,7 +26,7 @@ public record Response : Message
         {
             JsonRpc = "2.0",
             Id = id,
-            Result = JsonSerializer.SerializeToElement<object?>(null, JsonOptions.Default)
+            Result = JsonSerializer.SerializeToElement<object?>(null, JsonOptions.Default),
         };
     }
 
@@ -36,7 +36,7 @@ public record Response : Message
         {
             JsonRpc = "2.0",
             Id = id,
-            Result = JsonSerializer.SerializeToElement(res, JsonOptions.Default)
+            Result = JsonSerializer.SerializeToElement(res, JsonOptions.Default),
         };
     }
 
@@ -46,7 +46,7 @@ public record Response : Message
         {
             JsonRpc = "2.0",
             Id = id,
-            Error = JsonSerializer.SerializeToElement(err, JsonOptions.Default)
+            Error = JsonSerializer.SerializeToElement(err, JsonOptions.Default),
         };
     }
 }

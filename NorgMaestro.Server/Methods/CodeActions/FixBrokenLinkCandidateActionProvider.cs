@@ -11,7 +11,11 @@ internal sealed class FixBrokenLinkCandidateActionProvider : ICodeActionProvider
 
     public IEnumerable<CodeAction> Build(CodeActionContext context)
     {
-        foreach ((Diagnostic diagnostic, string targetPath) in CodeActionHelpers.UnresolvedDiagnostics(context))
+        foreach (
+            (Diagnostic diagnostic, string targetPath) in CodeActionHelpers.UnresolvedDiagnostics(
+                context
+            )
+        )
         {
             string brokenName = Path.GetFileNameWithoutExtension(targetPath).ToLowerInvariant();
             IEnumerable<Document> candidates = context

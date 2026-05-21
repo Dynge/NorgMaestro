@@ -18,7 +18,10 @@ public sealed class RenameHandlerTests
             string sourcePath = Path.Combine(tempDir, "202601100102.norg");
 
             File.WriteAllText(targetPath, "@document.meta\ntitle: test\n@end\n");
-            File.WriteAllText(sourcePath, "@document.meta\ntitle: source\n@end\n\nSee {:202601100101:}[test]\n");
+            File.WriteAllText(
+                sourcePath,
+                "@document.meta\ntitle: source\n@end\n\nSee {:202601100101:}[test]\n"
+            );
 
             Uri targetUri = new(Path.GetFullPath(targetPath));
             Uri sourceUri = new(Path.GetFullPath(sourcePath));
@@ -36,9 +39,9 @@ public sealed class RenameHandlerTests
                     {
                         textDocument = new { uri = sourceUri.AbsoluteUri },
                         position = new { line = 4, character = 22 },
-                        newName = "testA"
+                        newName = "testA",
                     }
-                )
+                ),
             };
 
             RenameHandler handler = new(state, request);

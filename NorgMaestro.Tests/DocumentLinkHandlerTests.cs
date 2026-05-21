@@ -29,19 +29,25 @@ public sealed class DocumentLinkHandlerTests
                 Id = 11,
                 JsonRpc = "2.0",
                 Method = "textDocument/documentLink",
-                Params = JsonSerializer.SerializeToElement(new { textDocument = new { uri = sourceUri.AbsoluteUri } })
+                Params = JsonSerializer.SerializeToElement(
+                    new { textDocument = new { uri = sourceUri.AbsoluteUri } }
+                ),
             };
 
             DocumentLinkHandler handler = new(state, request);
             Response? response = await handler.HandleRequest();
 
-            JsonElement result = response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
+            JsonElement result =
+                response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
             DocumentLink[]? links = result.Deserialize<DocumentLink[]>();
             links.Should().NotBeNull();
-            DocumentLink[] linkList = links ?? throw new Xunit.Sdk.XunitException("Missing links payload");
+            DocumentLink[] linkList =
+                links ?? throw new Xunit.Sdk.XunitException("Missing links payload");
             linkList.Should().HaveCount(2);
-            DocumentLink second = linkList[0] ?? throw new Xunit.Sdk.XunitException("Missing first link");
-            DocumentLink third = linkList[1] ?? throw new Xunit.Sdk.XunitException("Missing second link");
+            DocumentLink second =
+                linkList[0] ?? throw new Xunit.Sdk.XunitException("Missing first link");
+            DocumentLink third =
+                linkList[1] ?? throw new Xunit.Sdk.XunitException("Missing second link");
             second.Tooltip.Should().Be("Second");
             third.Tooltip.Should().Be("Third");
         }

@@ -17,10 +17,7 @@ public sealed class DefinitionHandlerTests
             string targetPath = Path.Combine(tempDir, "202601010101.norg");
             string sourcePath = Path.Combine(tempDir, "202601010102.norg");
 
-            File.WriteAllText(
-                targetPath,
-                "@document.meta\ntitle: Target Note\n@end\n\nBody"
-            );
+            File.WriteAllText(targetPath, "@document.meta\ntitle: Target Note\n@end\n\nBody");
             File.WriteAllText(
                 sourcePath,
                 "@document.meta\ntitle: Source Note\n@end\n\nSee {:202601010101:}[Target Note]"
@@ -42,9 +39,9 @@ public sealed class DefinitionHandlerTests
                     new
                     {
                         textDocument = new { uri = sourceUri.AbsoluteUri },
-                        position = new { line = 4, character = 10 }
+                        position = new { line = 4, character = 10 },
                     }
-                )
+                ),
             };
 
             DefinitionHandler handler = new(state, request);
@@ -53,7 +50,8 @@ public sealed class DefinitionHandlerTests
             response.Should().NotBeNull();
             response!.Result.Should().NotBeNull();
 
-            JsonElement result = response.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
+            JsonElement result =
+                response.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
             Location[]? locations = result.Deserialize<Location[]>();
             locations.Should().NotBeNull();
             Location location = locations!.Should().ContainSingle().Subject;
@@ -79,7 +77,10 @@ public sealed class DefinitionHandlerTests
             string sourcePath = Path.Combine(notesDir, "202601010202.norg");
 
             File.WriteAllText(targetPath, "@document.meta\ntitle: Root Target\n@end\n");
-            File.WriteAllText(sourcePath, "@document.meta\ntitle: Root Source\n@end\n\nSee {:$/notes/202601010201:}[Root Target]");
+            File.WriteAllText(
+                sourcePath,
+                "@document.meta\ntitle: Root Source\n@end\n\nSee {:$/notes/202601010201:}[Root Target]"
+            );
 
             Uri rootUri = new(Path.GetFullPath(tempDir));
             Uri sourceUri = new(Path.GetFullPath(sourcePath));
@@ -96,16 +97,17 @@ public sealed class DefinitionHandlerTests
                     new
                     {
                         textDocument = new { uri = sourceUri.AbsoluteUri },
-                        position = new { line = 4, character = 10 }
+                        position = new { line = 4, character = 10 },
                     }
-                )
+                ),
             };
 
             DefinitionHandler handler = new(state, request);
             Response? response = await handler.HandleRequest();
 
             response.Should().NotBeNull();
-            JsonElement result = response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
+            JsonElement result =
+                response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
             Location[]? locations = result.Deserialize<Location[]>();
 
             locations.Should().NotBeNull();
@@ -129,7 +131,10 @@ public sealed class DefinitionHandlerTests
             string targetPath = Path.Combine(gtdDir, "202601010302.norg");
 
             File.WriteAllText(targetPath, "@document.meta\ntitle: Gtd Target\n@end\n");
-            File.WriteAllText(sourcePath, "@document.meta\ntitle: Source\n@end\n\nSee {:$gtd/202601010302:}[Gtd Target]");
+            File.WriteAllText(
+                sourcePath,
+                "@document.meta\ntitle: Source\n@end\n\nSee {:$gtd/202601010302:}[Gtd Target]"
+            );
 
             Uri rootUri = new(Path.GetFullPath(rootDir));
             Uri sourceUri = new(Path.GetFullPath(sourcePath));
@@ -139,7 +144,7 @@ public sealed class DefinitionHandlerTests
                 rootUri,
                 [
                     new WorkspaceFolder() { Name = "main", Uri = rootUri },
-                    new WorkspaceFolder() { Name = "gtd", Uri = new Uri(Path.GetFullPath(gtdDir)) }
+                    new WorkspaceFolder() { Name = "gtd", Uri = new Uri(Path.GetFullPath(gtdDir)) },
                 ]
             );
             _ = await state.UpdateDocument(new Uri(Path.GetFullPath(targetPath)));
@@ -153,16 +158,17 @@ public sealed class DefinitionHandlerTests
                     new
                     {
                         textDocument = new { uri = sourceUri.AbsoluteUri },
-                        position = new { line = 4, character = 10 }
+                        position = new { line = 4, character = 10 },
                     }
-                )
+                ),
             };
 
             DefinitionHandler handler = new(state, request);
             Response? response = await handler.HandleRequest();
 
             response.Should().NotBeNull();
-            JsonElement result = response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
+            JsonElement result =
+                response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
             Location[]? locations = result.Deserialize<Location[]>();
             locations.Should().NotBeNull();
             Location location = locations!.Should().ContainSingle().Subject;
@@ -197,14 +203,15 @@ public sealed class DefinitionHandlerTests
                     new
                     {
                         textDocument = new { uri = sourceUri.AbsoluteUri },
-                        position = new { line = 1, character = 9 }
+                        position = new { line = 1, character = 9 },
                     }
-                )
+                ),
             };
 
             DefinitionHandler handler = new(state, request);
             Response? response = await handler.HandleRequest();
-            JsonElement result = response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
+            JsonElement result =
+                response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
             Location[]? locations = result.Deserialize<Location[]>();
 
             locations.Should().NotBeNull();
@@ -240,14 +247,15 @@ public sealed class DefinitionHandlerTests
                     new
                     {
                         textDocument = new { uri = sourceUri.AbsoluteUri },
-                        position = new { line = 0, character = 2 }
+                        position = new { line = 0, character = 2 },
                     }
-                )
+                ),
             };
 
             DefinitionHandler handler = new(state, request);
             Response? response = await handler.HandleRequest();
-            JsonElement result = response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
+            JsonElement result =
+                response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
             Location[]? locations = result.Deserialize<Location[]>();
 
             locations.Should().NotBeNull();

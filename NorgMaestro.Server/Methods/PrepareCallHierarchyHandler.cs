@@ -14,7 +14,10 @@ public class PrepareCallHierarchyHandler(LanguageServerState state, RpcMessage r
         Document doc = _state.Documents[initRequest.Params.TextDocument.Uri];
         CallHierarchyItem[] items =
         [
-            SymbolBuilders.FileCallHierarchyItem(doc.Uri.AbsoluteUri, doc.Metadata.Title?.Name ?? ""),
+            SymbolBuilders.FileCallHierarchyItem(
+                doc.Uri.AbsoluteUri,
+                doc.Metadata.Title?.Name ?? ""
+            ),
         ];
         return Task.FromResult<Response?>(Response.OfSuccess(initRequest.Id, items));
     }

@@ -25,7 +25,9 @@ public class CodeActionHandler(LanguageServerState state, RpcMessage request) : 
         string line = string.Empty;
         if (File.Exists(sourceUri.LocalPath))
         {
-            line = FileUtil.ReadRange(sourceUri, new() { Start = cursor, End = cursor }).FirstOrDefault("");
+            line = FileUtil
+                .ReadRange(sourceUri, new() { Start = cursor, End = cursor })
+                .FirstOrDefault("");
         }
         NorgLink? link = NorgParser.ParseLink(sourceUri, cursor, line);
 

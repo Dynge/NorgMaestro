@@ -11,7 +11,10 @@ internal sealed class ConvertTokenToCanonicalLinkActionProvider : ICodeActionPro
 
     public IEnumerable<CodeAction> Build(CodeActionContext context)
     {
-        string token = CodeActionHelpers.ExtractTokenAtCursor(context.Line, (int)context.Cursor.Character);
+        string token = CodeActionHelpers.ExtractTokenAtCursor(
+            context.Line,
+            (int)context.Cursor.Character
+        );
         if (string.IsNullOrWhiteSpace(token) || token.Contains("{:"))
         {
             yield break;

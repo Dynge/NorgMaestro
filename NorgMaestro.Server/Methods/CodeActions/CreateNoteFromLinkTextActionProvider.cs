@@ -15,7 +15,11 @@ internal sealed partial class CreateNoteFromLinkTextActionProvider : ICodeAction
 
         TextRange titleRange = new()
         {
-            Start = new() { Line = context.Cursor.Line, Character = (uint)match.Groups["Title"].Index },
+            Start = new()
+            {
+                Line = context.Cursor.Line,
+                Character = (uint)match.Groups["Title"].Index,
+            },
             End = new()
             {
                 Line = context.Cursor.Line,

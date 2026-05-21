@@ -35,15 +35,16 @@ public sealed class CompletionHandlerTests
                     {
                         textDocument = new { uri = sourceUri.AbsoluteUri },
                         position = new { line = 0, character = 5 },
-                        context = new { triggerKind = 1 }
+                        context = new { triggerKind = 1 },
                     }
-                )
+                ),
             };
 
             CompletionHandler handler = new(state, request);
             Response? response = await handler.HandleRequest();
 
-            JsonElement result = response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
+            JsonElement result =
+                response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
             CompletionItem[]? items = result.Deserialize<CompletionItem[]>();
 
             items.Should().NotBeNull();
@@ -62,7 +63,9 @@ public sealed class CompletionHandlerTests
     [Fact]
     public async Task ShouldReturnCategoryCompletionsOutsideLinkBraces()
     {
-        string tempDir = Directory.CreateTempSubdirectory("norgmaestro-completion-category").FullName;
+        string tempDir = Directory
+            .CreateTempSubdirectory("norgmaestro-completion-category")
+            .FullName;
         try
         {
             string sourcePath = Path.Combine(tempDir, "202601090201.norg");
@@ -86,15 +89,16 @@ public sealed class CompletionHandlerTests
                     {
                         textDocument = new { uri = sourceUri.AbsoluteUri },
                         position = new { line = 0, character = 3 },
-                        context = new { triggerKind = 1 }
+                        context = new { triggerKind = 1 },
                     }
-                )
+                ),
             };
 
             CompletionHandler handler = new(state, request);
             Response? response = await handler.HandleRequest();
 
-            JsonElement result = response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
+            JsonElement result =
+                response!.Result ?? throw new Xunit.Sdk.XunitException("Missing result payload");
             CompletionItem[]? items = result.Deserialize<CompletionItem[]>();
 
             items.Should().NotBeNull();

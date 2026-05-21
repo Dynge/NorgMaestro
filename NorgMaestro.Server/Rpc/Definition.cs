@@ -18,7 +18,7 @@ public record DefinitionRequest : RpcMessage
             JsonRpc = message.JsonRpc,
             Id = message.Id!.Value,
             Method = message.Method,
-            Params = message.Params!.Value.Deserialize<DefinitionRequestParams>()!
+            Params = message.Params!.Value.Deserialize<DefinitionRequestParams>()!,
         };
     }
 }

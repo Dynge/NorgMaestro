@@ -31,10 +31,10 @@ public sealed class DidOpenHandlerTests
                             uri = new Uri(Path.GetFullPath(sourcePath)).AbsoluteUri,
                             languageId = "norg",
                             version = 1,
-                            text = File.ReadAllText(sourcePath)
-                        }
+                            text = File.ReadAllText(sourcePath),
+                        },
                     }
-                )
+                ),
             };
 
             DidOpenHandler handler = new(state, writer, request);
@@ -72,10 +72,10 @@ public sealed class DidOpenHandlerTests
                             uri = new Uri(Path.GetFullPath(missingPath)).AbsoluteUri,
                             languageId = "norg",
                             version = 1,
-                            text = "@document.meta\ntitle: Inline\n@end\n"
-                        }
+                            text = "@document.meta\ntitle: Inline\n@end\n",
+                        },
                     }
-                )
+                ),
             };
 
             DidOpenHandler handler = new(state, writer, request);
@@ -115,10 +115,10 @@ public sealed class DidOpenHandlerTests
                             uri = new Uri(Path.GetFullPath(sourcePath)).AbsoluteUri,
                             languageId = "norg",
                             version = 1,
-                            text = "@document.meta\ntitle: Buffer\n@end\n"
-                        }
+                            text = "@document.meta\ntitle: Buffer\n@end\n",
+                        },
                     }
-                )
+                ),
             };
 
             DidOpenHandler handler = new(state, writer, request);
@@ -157,9 +157,9 @@ public sealed class DidOpenHandlerTests
                             uri = new Uri(Path.GetFullPath(sourcePath)).AbsoluteUri,
                             languageId = "norg",
                             version = 1,
-                        }
+                        },
                     }
-                )
+                ),
             };
 
             DidOpenHandler handler = new(state, writer, request);

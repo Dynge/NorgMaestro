@@ -25,9 +25,15 @@ public class PrepareRenameHandler(LanguageServerState state, RpcMessage request)
 
         if (link is null)
         {
-            if (_state.TryGetTitleTarget(prepareRenameRequest.Params.TextDocument.Uri, prepareRenameRequest.Params.Position, out Uri titleTarget)
+            if (
+                _state.TryGetTitleTarget(
+                    prepareRenameRequest.Params.TextDocument.Uri,
+                    prepareRenameRequest.Params.Position,
+                    out Uri titleTarget
+                )
                 && _state.Documents.TryGetValue(titleTarget, out Document? doc)
-                && doc.Metadata.Title is not null)
+                && doc.Metadata.Title is not null
+            )
             {
                 return Task.FromResult<Response?>(
                     Response.OfSuccess(prepareRenameRequest.Id, doc.Metadata.Title.Range)

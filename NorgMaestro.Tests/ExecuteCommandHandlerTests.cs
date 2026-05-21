@@ -30,9 +30,9 @@ public sealed class ExecuteCommandHandlerTests
                     new
                     {
                         command = CodeActionHandler.CreateNoteCommand,
-                        arguments = new[] { targetPath }
+                        arguments = new[] { targetPath },
                     }
-                )
+                ),
             };
 
             BufferingWriter writer = new();
@@ -72,16 +72,9 @@ public sealed class ExecuteCommandHandlerTests
                     new
                     {
                         command = CodeActionHandler.CreateNoteFromLinkTextCommand,
-                        arguments = new object[]
-                        {
-                            sourcePath,
-                            0,
-                            0,
-                            22,
-                            "Title of A new note"
-                        }
+                        arguments = new object[] { sourcePath, 0, 0, 22, "Title of A new note" },
                     }
-                )
+                ),
             };
 
             BufferingWriter writer = new();
@@ -111,12 +104,8 @@ public sealed class ExecuteCommandHandlerTests
             JsonRpc = "2.0",
             Method = "workspace/executeCommand",
             Params = JsonSerializer.SerializeToElement(
-                new
-                {
-                    command = "norgmaestro.command.unknown",
-                    arguments = Array.Empty<object>()
-                }
-            )
+                new { command = "norgmaestro.command.unknown", arguments = Array.Empty<object>() }
+            ),
         };
 
         ExecuteCommandHandler handler = new(state, writer, request);
@@ -125,7 +114,8 @@ public sealed class ExecuteCommandHandlerTests
         response.Should().NotBeNull();
         response!.Error.Should().NotBeNull();
         response.Result.Should().BeNull();
-        JsonElement error = response.Error ?? throw new Xunit.Sdk.XunitException("Missing error payload");
+        JsonElement error =
+            response.Error ?? throw new Xunit.Sdk.XunitException("Missing error payload");
         error.GetProperty("code").GetInt32().Should().Be(-32601);
         error.GetProperty("message").GetString().Should().Contain("Unknown command");
     }

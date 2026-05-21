@@ -1,5 +1,5 @@
-using NorgMaestro.Server.Rpc;
 using System.Text.Json;
+using NorgMaestro.Server.Rpc;
 
 namespace NorgMaestro.Server.Methods;
 
@@ -14,20 +14,21 @@ public class ExecuteCommandHandler(LanguageServerState state, IRpcWriter writer,
     public async Task<Response?> HandleRequest()
     {
         ExecuteCommandRequest executeRequest = ExecuteCommandRequest.From(_request);
-        Func<JsonElement[]?, Task>? handleCommand = ResolveCommandHandler(executeRequest.Params.Command);
+        Func<JsonElement[]?, Task>? handleCommand = ResolveCommandHandler(
+            executeRequest.Params.Command
+        );
         if (handleCommand is null)
         {
-            return
-                executeRequest.Id is int id
-                    ? Response.OfError(
-                        id,
-                        new
-                        {
-                            code = -32601,
-                            message = $"Unknown command: {executeRequest.Params.Command}"
-                        }
-                    )
-                    : null;
+            return executeRequest.Id is int id
+                ? Response.OfError(
+                    id,
+                    new
+                    {
+                        code = -32601,
+                        message = $"Unknown command: {executeRequest.Params.Command}",
+                    }
+                )
+                : null;
         }
 
         await handleCommand(executeRequest.Params.Arguments);
@@ -96,7 +97,11 @@ public class ExecuteCommandHandler(LanguageServerState state, IRpcWriter writer,
             {
                 JsonRpc = "2.0",
                 Method = "window/showDocument",
-                Params = new() { Uri = new Uri(Path.GetFullPath(path)).AbsoluteUri, TakeFocus = true },
+                Params = new()
+                {
+                    Uri = new Uri(Path.GetFullPath(path)).AbsoluteUri,
+                    TakeFocus = true,
+                },
             }
         );
     }
@@ -116,7 +121,10 @@ public class ExecuteCommandHandler(LanguageServerState state, IRpcWriter writer,
         }
 
         string sourceId = Path.GetFileNameWithoutExtension(sourcePath);
-        string sourceTitle = _state.Documents.TryGetValue(new Uri(Path.GetFullPath(sourcePath)), out Document? source)
+        string sourceTitle = _state.Documents.TryGetValue(
+            new Uri(Path.GetFullPath(sourcePath)),
+            out Document? source
+        )
             ? source.Metadata.Title?.Name ?? sourceId
             : sourceId;
 
@@ -158,7 +166,8 @@ public class ExecuteCommandHandler(LanguageServerState state, IRpcWriter writer,
         string noteId = DateTime.UtcNow.ToString("yyyyMMddHHmmss");
         string targetPath = Path.Combine(Path.GetDirectoryName(sourcePath)!, noteId + ".norg");
         File.WriteAllText(targetPath, $"@document.meta\ntitle: {selected}\n@end\n\n{selected}\n");
-        lines[startLine] = line[..(int)startChar] + $"{{:{noteId}:}}[{selected}]" + line[(int)endChar..];
+        lines[startLine] =
+            line[..(int)startChar] + $"{{:{noteId}:}}[{selected}]" + line[(int)endChar..];
         File.WriteAllLines(sourcePath, lines);
 
         _ = await _state.UpdateDocument(new Uri(Path.GetFullPath(sourcePath)));
@@ -203,7 +212,8 @@ public class ExecuteCommandHandler(LanguageServerState state, IRpcWriter writer,
             return;
         }
 
-        Uri rootUri = _state.WorkspaceRoot
+        Uri rootUri =
+            _state.WorkspaceRoot
             ?? _state.Workspaces.Values.FirstOrDefault()
             ?? new Uri(Path.GetDirectoryName(sourcePath)!);
         string noteId = DateTime.UtcNow.ToString("yyyyMMdd-HHmmss");

@@ -38,7 +38,7 @@ public class InitializeHandler(LanguageServerState state, IRpcWriter writer, Rpc
                 DocumentLinkProvider = new() { ResolveProvider = false },
                 CodeActionProvider = new()
                 {
-                    CodeActionKinds = [CodeActionKind.QuickFix, CodeActionKind.RefactorRewrite]
+                    CodeActionKinds = [CodeActionKind.QuickFix, CodeActionKind.RefactorRewrite],
                 },
                 ExecuteCommandProvider = new()
                 {
@@ -50,7 +50,7 @@ public class InitializeHandler(LanguageServerState state, IRpcWriter writer, Rpc
                         CodeActionHandler.ExtractSelectionToNoteCommand,
                         CodeActionHandler.MoveNoteToWorkspaceCommand,
                         CodeActionHandler.CreateNoteFromLinkTextCommand,
-                    ]
+                    ],
                 },
             },
         };
@@ -78,7 +78,6 @@ public class InitializeHandler(LanguageServerState state, IRpcWriter writer, Rpc
 
         return new Uri(Path.GetFullPath(AppContext.BaseDirectory));
     }
-
 }
 
 public class InitializedHandler(IRpcWriter writer) : IMessageHandler

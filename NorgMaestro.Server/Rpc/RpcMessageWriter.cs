@@ -173,7 +173,9 @@ public class RpcMessageWriter(Stream write) : IRpcWriter
     {
         byte[] bodyBytes = JsonSerializer.SerializeToUtf8Bytes(o, JsonOptions.Default);
         string body = Encoding.UTF8.GetString(bodyBytes);
-        await Writer.WriteAsync(string.Concat(ContentLengthHeader, bodyBytes.Length, "\r\n\r\n", body));
+        await Writer.WriteAsync(
+            string.Concat(ContentLengthHeader, bodyBytes.Length, "\r\n\r\n", body)
+        );
         await Writer.FlushAsync();
     }
 }

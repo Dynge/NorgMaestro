@@ -30,9 +30,9 @@ public sealed class PrepareCallHierarchyHandlerTests
                     new
                     {
                         textDocument = new { uri = noteUri.AbsoluteUri },
-                        position = new { line = 0, character = 0 }
+                        position = new { line = 0, character = 0 },
                     }
-                )
+                ),
             };
 
             PrepareCallHierarchyHandler handler = new(state, request);
