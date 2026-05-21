@@ -49,10 +49,12 @@ public partial class WorkspaceSymbolHandler(LanguageServerState state, RpcMessag
             symbols.Add(symbol);
         }
 
-        WorkspaceSymbol[] ordered = symbols
-            .OrderBy(symbol => symbol.Name, StringComparer.OrdinalIgnoreCase)
-            .ThenBy(symbol => symbol.Location.Uri, StringComparer.OrdinalIgnoreCase)
-            .ToArray();
+        WorkspaceSymbol[] ordered =
+        [
+            .. symbols
+                .OrderBy(symbol => symbol.Location.Uri, StringComparer.OrdinalIgnoreCase)
+                .Reverse(),
+        ];
         return Task.FromResult<Response?>(Response.OfSuccess(workspaceRequest.Id, ordered));
     }
 }
